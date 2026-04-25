@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Exchange</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Ethers.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js" type="application/javascript"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">▲</span>
+            <h1>AISmartExchange</h1>
+        </div>
+        <div class="nav-actions">
+            <div class="balance-display hidden" id="balance-display">
+                <span class="label">Deposit Bal:</span>
+                <span id="eth-balance" class="value">0.00 ETH</span>
+            </div>
+            <button id="deposit-btn" class="btn-deposit hidden">Deposit Capital</button>
+            <button id="connect-btn" class="btn-primary">Connect Wallet</button>
+        </div>
+    </header>
+
+    <main class="exchange-grid">
+        
+        <!-- Main Chart Area -->
+        <section class="chart-section panel">
+            <div class="panel-header">
+                <div class="pair-info">
+                    <h2>MOCK / USD</h2>
+                    <span id="live-price" class="price-current">$124.50</span>
+                </div>
+                <div class="timeframes">
+                    <button class="active">1S</button>
+                    <button>15S</button>
+                </div>
+            </div>
+            <div class="chart-container">
+                <!-- Canvas for Chart.js -->
+                <canvas id="priceChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Right Side Panel: AI Insight & Order Execution -->
+        <aside class="sidebar">
+            
+            <!-- AI Insight Panel -->
+            <div class="ai-insight-panel panel">
+                <div class="panel-header">
+                    <h3>⚡ AI Insight (MA Cross)</h3>
+                    <div class="status-dot pulsing"></div>
+                </div>
+                <div class="insight-content">
+                    <p class="signal-label">Current Signal</p>
+                    <h2 id="ai-signal" class="signal-neutral">HOLD</h2>
+                    
+                    <div class="signal-details">
+                        <div class="detail-row">
+                            <span>Confidence:</span>
+                            <span id="ai-confidence" class="value">--%</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Signal ID:</span>
+                            <span id="ai-id" class="value hash-text">--</span>
+                        </div>
+                    </div>
+                    
+                    <button id="btn-approve-ai" class="btn-ai" disabled>
+                        Approve AI Trade (Smart Contract Verified)
+                    </button>
+                    <p class="subtext">Contract reverts if AI Confidence < 70%</p>
+                </div>
+            </div>
+
+            <!-- Manual Order Book (Simplified) -->
+            <div class="order-panel panel">
+                <div class="panel-header">
+                    <h3>Manual Trade</h3>
+                </div>
+                
+                <div class="order-form">
+                    <div class="input-group">
+                        <label>Order Size (Mock Tokens)</label>
+                        <input type="number" id="manual-amount" value="10" min="1">
+                    </div>
+                    
+                    <!-- We assume execution at current simulated price -->
+                    <div class="input-group">
+                        <label>Est Price (Wei equivalent)</label>
+                        <input type="text" id="manual-price" value="1000" disabled>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="btn-manual-buy" class="btn-buy" disabled>Buy</button>
+                        <button id="btn-manual-sell" class="btn-sell" disabled>Sell</button>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <!-- Global Toast Alert System -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
